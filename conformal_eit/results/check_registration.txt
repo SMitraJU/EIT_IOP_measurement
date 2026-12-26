@@ -1,0 +1,5 @@
+KTC2023, electrode geometry: rotation 0 deg, mirror 1 (rms electrode mismatch 0.00 deg)
+KTC2023, measured voltages: rotation 0 deg mirror 1: mean correlation 0.708;  rotation 348.75 deg mirror 1: mean correlation 0.674;  rotation 11.25 deg mirror 1: mean correlation 0.662
+KIT cyl, measured voltages: (0, 0, False): 0.486;  (1, 0, False): 0.195
+KIT chest, measured voltages: (0, 0, False): 0.834;  (1, 0, False): 0.323
+KIT head, measured voltages: (1, 0, True): 0.562;  (0, 0, True): 0.327;  (0, 1, True): 0.227;  (1, 1, True): 0.056
