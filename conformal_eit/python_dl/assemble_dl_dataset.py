@@ -92,7 +92,7 @@ def main():
     # ---------------- check figure ----------------
     show = pick[:4]
     fig, ax = plt.subplots(5, 4, figsize=(9, 11.5))
-    titles = ["truth (red: conductive, blue: resistive)", "GREIT, no noise", "+ parametric noise", "+ param. + real residual"]
+    titles = ["truth", "GREIT, no noise", "+ parametric noise", "+ param. + real residual"]
     for r in range(4):
         imgs = [np.sign(X[show[r]]), R @ Ys_[:, r], R @ variants["+ parametric noise"][:, r],
                 R @ variants["+ parametric + real residual"][:, r]]
@@ -112,7 +112,7 @@ def main():
     fig.tight_layout()
     os.makedirs(p["results"], exist_ok=True)
     out = os.path.join(p["results"], "fig_dl_data_check.png")
-    fig.savefig(out, dpi=130); print(f"\n> saved {out}")
+    fig.savefig(out, dpi=200); print(f"\n> saved {out}")
 
 
 if __name__ == "__main__":
