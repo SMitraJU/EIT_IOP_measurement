@@ -27,7 +27,8 @@ cfg.tv_mu_grid  = 2.^(-6:2:14);    % TV weight grid (tuned on the tuning set)
 % ---- real data: Kuopio Tomography Challenge 2023 (2D, 32 electrodes) ----
 cfg.ktc.dir         = fullfile('data', 'ktc');
 cfg.ktc.recon_model = 'd2C';     % EIDORS 2D circle, complete electrode model
-cfg.ktc.sim_model   = 'h2C';     % finer mesh for simulated calibration data
+cfg.ktc.sim_model   = 'h2C';     % finer EIDORS mesh (used only if sim_source = 'eidors')
+cfg.ktc.sim_source  = 'ktc';     % simulated calibration data: 'ktc' = organisers' forward model
 cfg.ktc.N_sim       = 400;
 cfg.ktc.contrast_pos = [3 10];   % metal / conductive targets
 cfg.ktc.contrast_neg = [-0.95 -0.8]; % plastic / resistive targets

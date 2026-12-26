@@ -6,7 +6,10 @@ function prepare_ktc(src, dst)
 % level's ref), then re-based on the training reference, so that
 %   Uel_written - Uelref_training = Uel_phantom - Uelref_own.
 % The level-1 reference is also written as a water-only phantom (data0 / true0,
-% all zeros) so the noise level can be estimated from two water measurements.
+% all zeros). In the released data all reference files hold the same water
+% measurement, so data0 equals the reference exactly and carries no noise
+% information; the noise level is estimated instead from the out-of-range
+% component of the real phantom data (exp3_ktc_real.m).
 if ~exist(dst, 'dir'), mkdir(dst); end
 trn = fullfile(src, 'Codes_Matlab', 'TrainingData');
 gtt = fullfile(src, 'Codes_Matlab', 'GroundTruths');
@@ -28,7 +31,7 @@ for L = 1:7
     Rl = load(fullfile(evd, sprintf('level%d', L), 'ref.mat'));
     ul = uel(Rl, sprintf('level%d/ref.mat', L));
     check_patterns(R0, Rl, L);
-    if L == 1   % water-only phantom from two independent water measurements
+    if L == 1   % water-only phantom (identical to the reference in the released data)
         S = struct(f0, ul(:) - u0(:) + u0(:));
         save(fullfile(dst, 'data0.mat'), '-struct', 'S');
         G = load(fullfile(gtt, 'true1.mat')); gf = fieldnames(G);

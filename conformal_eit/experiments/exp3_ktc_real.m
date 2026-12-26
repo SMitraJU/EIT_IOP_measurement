@@ -63,9 +63,16 @@ fprintf('> %d real phantoms with inclusions used for evaluation\n', nr);
 % ---- simulated calibration data in the KTC geometry ----
 cs = cfg; cs.contrast_pos = cfg.ktc.contrast_pos; cs.contrast_neg = cfg.ktc.contrast_neg;
 cs.cylinder = true;                        % KTC targets run through the water column
-sim = finish_sim2d(fm_sim);
-D = gen_dataset(sim, ops, cs, cfg.ktc.N_sim, cfg.seed + 500, sigma_m, ...
-    fullfile(root, 'data', 'conf_ktc_sim.mat'));
+if isfield(cfg.ktc, 'sim_source') && strcmp(cfg.ktc.sim_source, 'ktc')
+    % KTC2023 organisers' forward model (the EIDORS model below gives voltage
+    % changes about 13 times weaker than the real tank)
+    D = gen_ktc_sim_fwd(cfg, root, K, fm_rec, ops, C, sigma_m, best, ...
+        fullfile(root, 'data', 'conf_ktc_sim_fwd.mat'));
+else
+    sim = finish_sim2d(fm_sim);
+    D = gen_dataset(sim, ops, cs, cfg.ktc.N_sim, cfg.seed + 500, sigma_m, ...
+        fullfile(root, 'data', 'conf_ktc_sim.mat'));
+end
 Gs = ops.R * D.Y;
 
 rows = {};

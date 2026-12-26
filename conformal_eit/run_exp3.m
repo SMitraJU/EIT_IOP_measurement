@@ -8,7 +8,7 @@ proj = fileparts(here);
 cd(proj);
 run(fullfile(proj, 'init_env.m'));
 addpath(fullfile(here, 'conformal'), fullfile(here, 'recon'), fullfile(here, 'sim'), ...
-    fullfile(here, 'real'), fullfile(here, 'experiments'));
+    fullfile(here, 'real'), fullfile(here, 'experiments'), fullfile(here, 'dl'));
 cfg = cfg_default(QUICK);
 ktc = fullfile(here, cfg.ktc.dir);
 if ~exist(fullfile(ktc, 'ref.mat'), 'file')

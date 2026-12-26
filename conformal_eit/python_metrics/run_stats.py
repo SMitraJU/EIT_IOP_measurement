@@ -335,7 +335,10 @@ def analyse_risk(root, per, K, kit):
     # KTC2023 calibrated on simulations of the KTC tank (as in table 3), alpha = 0.10 and 0.20
     data = os.path.join(root, "conformal_eit", "data")
     Rk, _, _ = load_ops(os.path.join(data, "conf_ops_ktc.mat"))
-    ks = load_set(os.path.join(data, "conf_ktc_sim.mat"))
+    # simulated KTC calibration set: organisers' forward model (exp3_ktc_real.m, sim_source 'ktc');
+    # the older EIDORS set conf_ktc_sim.mat is used only if the new one is missing
+    f_new = os.path.join(data, "conf_ktc_sim_fwd.mat")
+    ks = load_set(f_new if os.path.exists(f_new) else os.path.join(data, "conf_ktc_sim.mat"))
     Lis, Los = seg_loss_curves(rel_score(Rk @ ks["Y"]), ks["T"])
     Lir, Lor = seg_loss_curves(rel_score(K["X"]), K["T"])
     for a in (0.10, 0.20):
@@ -545,7 +548,7 @@ def risk_figure(risk, out):
     import matplotlib.pyplot as plt
     r = risk.reset_index(drop=True)
     col = {"simulations": "#b2182b", "real (LOO)": "#2166ac", "real (LOSO)": "#1b7837"}
-    fig, ax = plt.subplots(figsize=(7.6, 0.24 * len(r) + 1.2))
+    fig, ax = plt.subplots(figsize=(8.0, 0.145 * len(r) + 1.2))
     y = np.arange(len(r))[::-1]
     for yi, (_, q) in zip(y, r.iterrows()):
         c = col.get(q.calibration, "k")
