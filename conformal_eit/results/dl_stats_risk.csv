@@ -1,0 +1,145 @@
+setting,score,alpha,loss,n,risk,ci_low,ci_high,p_risk_gt_alpha
+"real, LOO",GREIT,0.1,inner: spurious area,25,0.07238406520183946,0.02136603853522875,0.15794260652459427,0.6817318268173183
+"real, LOO",GREIT,0.1,inner: spurious components,25,0.0,0.0,0.0,1.0
+"real, LOO",GREIT,0.1,outer: missed fraction,25,0.06265164824873548,0.03258766122469454,0.09578227677985415,0.9942005799420058
+"real, LOO",GREIT,0.1,outer: anomalies missed entirely,25,0.0,0.0,0.0,1.0
+"real, sim-calibrated",GREIT,0.1,inner: spurious area,25,0.023118174449051385,0.007787815787815788,0.04447668329300606,1.0
+"real, sim-calibrated",GREIT,0.1,inner: spurious components,25,0.0,0.0,0.0,1.0
+"real, sim-calibrated",GREIT,0.1,outer: missed fraction,25,0.18828181434311006,0.12981837166638188,0.2507011737461431,0.0030996900309969004
+"real, sim-calibrated",GREIT,0.1,outer: anomalies missed entirely,25,0.02333333333333333,0.0,0.05999999999999999,1.0
+sim validity,GREIT,0.1,inner: spurious area,2000,0.09756374231037411,0.08821008730614781,0.10723997114406934,0.6755324467553244
+sim validity,GREIT,0.1,inner: spurious components,2000,0.04120034873829612,0.032981736784108796,0.04979526322418557,1.0
+sim validity,GREIT,0.1,outer: missed fraction,2000,0.08982033049920451,0.08543650079093155,0.09416638866826184,1.0
+sim validity,GREIT,0.1,outer: anomalies missed entirely,2000,0.09792641575216794,0.09006193882984546,0.10619794738855182,0.6893310668933107
+"real, LOO",net-base,0.1,inner: spurious area,25,0.0,0.0,0.0,1.0
+"real, LOO",net-base,0.1,inner: spurious components,25,0.0,0.0,0.0,1.0
+"real, LOO",net-base,0.1,outer: missed fraction,25,0.0,0.0,0.0,1.0
+"real, LOO",net-base,0.1,outer: anomalies missed entirely,25,0.0,0.0,0.0,1.0
+"real, sim-calibrated",net-base,0.1,inner: spurious area,25,0.20592115145287038,0.1249540832823112,0.3027646842283001,0.0182981701829817
+"real, sim-calibrated",net-base,0.1,inner: spurious components,25,0.027999999999999997,0.0,0.076,1.0
+"real, sim-calibrated",net-base,0.1,outer: missed fraction,25,0.29244504983257846,0.21402242760299525,0.37888718381787695,9.999000099990002e-05
+"real, sim-calibrated",net-base,0.1,outer: anomalies missed entirely,25,0.03333333333333333,0.0,0.07333333333333333,1.0
+sim validity,net-base,0.1,inner: spurious area,2000,0.09783416102624866,0.0926178101316627,0.10313537841544525,0.7847215278472153
+sim validity,net-base,0.1,inner: spurious components,2000,0.0006081018518518516,0.00010810185185185163,0.0013414062499999965,1.0
+sim validity,net-base,0.1,outer: missed fraction,2000,0.09916230688644473,0.09579858388350716,0.10247812616448017,0.6971302869713029
+sim validity,net-base,0.1,outer: anomalies missed entirely,2000,0.0023403526130078185,0.00125251913265306,0.0035361685620509853,1.0
+"real, LOO",net-topo,0.1,inner: spurious area,25,0.0,0.0,0.0,1.0
+"real, LOO",net-topo,0.1,inner: spurious components,25,0.0,0.0,0.0,1.0
+"real, LOO",net-topo,0.1,outer: missed fraction,25,0.0,0.0,0.0,1.0
+"real, LOO",net-topo,0.1,outer: anomalies missed entirely,25,0.0,0.0,0.0,1.0
+"real, sim-calibrated",net-topo,0.1,inner: spurious area,25,0.22005359259814206,0.12725755796236676,0.3343633156113712,0.0178982101789821
+"real, sim-calibrated",net-topo,0.1,inner: spurious components,25,0.032,0.0,0.09600000000000002,1.0
+"real, sim-calibrated",net-topo,0.1,outer: missed fraction,25,0.2937630217330956,0.22851339884972915,0.3621229755869471,9.999000099990002e-05
+"real, sim-calibrated",net-topo,0.1,outer: anomalies missed entirely,25,0.02,0.0,0.05,1.0
+sim validity,net-topo,0.1,inner: spurious area,2000,0.0981447499405616,0.09292532091861622,0.103813158797973,0.7474252574742526
+sim validity,net-topo,0.1,inner: spurious components,2000,0.0005867250042582182,0.00012378640776699028,0.0011712960419860317,1.0
+sim validity,net-topo,0.1,outer: missed fraction,2000,0.09911551623501408,0.09584368104628738,0.10232180413112947,0.6975302469753024
+sim validity,net-topo,0.1,outer: anomalies missed entirely,2000,0.0032839837749615956,0.00195173861127112,0.0047477957589285675,1.0
+"real, LOO",net-base-smooth,0.1,inner: spurious area,25,0.0668592411576349,0.026901613214816857,0.12895966188134636,0.9159084091590841
+"real, LOO",net-base-smooth,0.1,inner: spurious components,25,0.0,0.0,0.0,1.0
+"real, LOO",net-base-smooth,0.1,outer: missed fraction,25,0.06641820810578657,0.022247067858616902,0.12572145291908998,0.9046095390460954
+"real, LOO",net-base-smooth,0.1,outer: anomalies missed entirely,25,0.02,0.0,0.05,1.0
+"real, sim-calibrated",net-base-smooth,0.1,inner: spurious area,25,0.13987470993265944,0.0792773180713674,0.2248169568020317,0.14778522147785222
+"real, sim-calibrated",net-base-smooth,0.1,inner: spurious components,25,0.0,0.0,0.0,1.0
+"real, sim-calibrated",net-base-smooth,0.1,outer: missed fraction,25,0.22823351260489308,0.15136873888710245,0.3131251368735722,0.0018998100189981002
+"real, sim-calibrated",net-base-smooth,0.1,outer: anomalies missed entirely,25,0.05333333333333333,0.01,0.10666666666666666,0.9866013398660134
+sim validity,net-base-smooth,0.1,inner: spurious area,2000,0.09759614384697761,0.09021152132401682,0.10551406047263748,0.7323267673232676
+sim validity,net-base-smooth,0.1,inner: spurious components,2000,0.00027063492063492063,0.0,0.0007817460317460317,1.0
+sim validity,net-base-smooth,0.1,outer: missed fraction,2000,0.09692321845986862,0.09318650677790345,0.10076241868971919,0.946005399460054
+sim validity,net-base-smooth,0.1,outer: anomalies missed entirely,2000,0.0399191475691911,0.03483834709497474,0.045240761483681814,1.0
+"real, LOO",net-topo-smooth,0.1,inner: spurious area,25,0.06962987029368546,0.029861510203574398,0.13111200738887197,0.8760123987601239
+"real, LOO",net-topo-smooth,0.1,inner: spurious components,25,0.0,0.0,0.0,1.0
+"real, LOO",net-topo-smooth,0.1,outer: missed fraction,25,0.06650338673879197,0.02896754010875047,0.11236651037923047,0.9543045695430457
+"real, LOO",net-topo-smooth,0.1,outer: anomalies missed entirely,25,0.01,0.0,0.03,1.0
+"real, sim-calibrated",net-topo-smooth,0.1,inner: spurious area,25,0.1440407115632999,0.08269392730668376,0.23438174959822633,0.1357864213578642
+"real, sim-calibrated",net-topo-smooth,0.1,inner: spurious components,25,0.0,0.0,0.0,1.0
+"real, sim-calibrated",net-topo-smooth,0.1,outer: missed fraction,25,0.2369080350138862,0.16475340282111267,0.31224993791190847,0.0005999400059994001
+"real, sim-calibrated",net-topo-smooth,0.1,outer: anomalies missed entirely,25,0.03333333333333333,0.0,0.07333333333333333,1.0
+sim validity,net-topo-smooth,0.1,inner: spurious area,2000,0.09761581998254656,0.09013629852716291,0.10550719253307539,0.7257274272572742
+sim validity,net-topo-smooth,0.1,inner: spurious components,2000,6.610949854869382e-05,0.0,0.00018376538884996496,1.0
+sim validity,net-topo-smooth,0.1,outer: missed fraction,2000,0.09701712825699073,0.09332826575232188,0.10075857883565292,0.942905709429057
+sim validity,net-topo-smooth,0.1,outer: anomalies missed entirely,2000,0.03924577804072372,0.03433702973762975,0.04446407831160545,1.0
+"real, LOO",mix,0.1,inner: spurious area,25,0.06808867878002788,0.01861724989817881,0.1552730558462507,0.7057294270572942
+"real, LOO",mix,0.1,inner: spurious components,25,0.0,0.0,0.0,1.0
+"real, LOO",mix,0.1,outer: missed fraction,25,0.06160819729693321,0.03289514656574092,0.0949276790498443,0.9975002499750025
+"real, LOO",mix,0.1,outer: anomalies missed entirely,25,0.0,0.0,0.0,1.0
+"real, sim-calibrated",mix,0.1,inner: spurious area,25,0.1599772657600268,0.09198732932611081,0.25153199314628627,0.08139186081391861
+"real, sim-calibrated",mix,0.1,inner: spurious components,25,0.0,0.0,0.0,1.0
+"real, sim-calibrated",mix,0.1,outer: missed fraction,25,0.29286773521862836,0.22423742613938052,0.36235456786909814,9.999000099990002e-05
+"real, sim-calibrated",mix,0.1,outer: anomalies missed entirely,25,0.02,0.0,0.05,1.0
+sim validity,mix,0.1,inner: spurious area,2000,0.09819722015144654,0.09266094933355046,0.10397446138459097,0.7349265073492651
+sim validity,mix,0.1,inner: spurious components,2000,0.0002066013071895425,0.0,0.000517882352941175,1.0
+sim validity,mix,0.1,outer: missed fraction,2000,0.09864394526633262,0.09532897046855421,0.10190996277644017,0.787921207879212
+sim validity,mix,0.1,outer: anomalies missed entirely,2000,0.0064427067693479225,0.004611799347253155,0.008414544221258554,1.0
+"real, LOO",GREIT,0.2,inner: spurious area,25,0.1670173634125214,0.092077928403212,0.2650257098223247,0.7615238476152385
+"real, LOO",GREIT,0.2,inner: spurious components,25,0.0,0.0,0.0,1.0
+"real, LOO",GREIT,0.2,outer: missed fraction,25,0.1659220146455091,0.10969484778879217,0.22513439127809304,0.8723127687231277
+"real, LOO",GREIT,0.2,outer: anomalies missed entirely,25,0.02333333333333333,0.0,0.06,1.0
+"real, sim-calibrated",GREIT,0.2,inner: spurious area,25,0.0845587628370913,0.030837348921648418,0.17082589272211368,1.0
+"real, sim-calibrated",GREIT,0.2,inner: spurious components,25,0.0,0.0,0.0,1.0
+"real, sim-calibrated",GREIT,0.2,outer: missed fraction,25,0.3592519502561132,0.2851537865377814,0.43325473577104556,9.999000099990002e-05
+"real, sim-calibrated",GREIT,0.2,outer: anomalies missed entirely,25,0.08666666666666666,0.02,0.16666666666666663,1.0
+sim validity,GREIT,0.2,inner: spurious area,2000,0.19692093977152927,0.18417510069531906,0.20956744690212512,0.6835316468353164
+sim validity,GREIT,0.2,inner: spurious components,2000,0.025149198100391026,0.018539509599450475,0.03207573665746898,1.0
+sim validity,GREIT,0.2,outer: missed fraction,2000,0.19690207075647287,0.19016313866307383,0.20373213250101083,0.8109189081091891
+sim validity,GREIT,0.2,outer: anomalies missed entirely,2000,0.17599765129873718,0.16557512278147682,0.1863309161111157,1.0
+"real, LOO",net-base,0.2,inner: spurious area,25,0.15835732140334596,0.08944958467395231,0.24927853576935238,0.8439156084391561
+"real, LOO",net-base,0.2,inner: spurious components,25,0.008,0.0,0.024000000000000004,1.0
+"real, LOO",net-base,0.2,outer: missed fraction,25,0.05283695652173913,0.0,0.13242391304347825,1.0
+"real, LOO",net-base,0.2,outer: anomalies missed entirely,25,0.0,0.0,0.0,1.0
+"real, sim-calibrated",net-base,0.2,inner: spurious area,25,0.2978011096452791,0.19601252442755532,0.4082294204735283,0.0413958604139586
+"real, sim-calibrated",net-base,0.2,inner: spurious components,25,0.11466666666666667,0.032,0.21600000000000003,0.9803019698030196
+"real, sim-calibrated",net-base,0.2,outer: missed fraction,25,0.39546770179572704,0.3176617928197964,0.4760646070677335,9.999000099990002e-05
+"real, sim-calibrated",net-base,0.2,outer: anomalies missed entirely,25,0.05333333333333333,0.01,0.11,1.0
+sim validity,net-base,0.2,inner: spurious area,2000,0.19880117006417844,0.19113726953418111,0.206515136686472,0.6178382161783822
+sim validity,net-base,0.2,inner: spurious components,2000,0.0006198717948717941,0.000125,0.0012263301282051263,1.0
+sim validity,net-base,0.2,outer: missed fraction,2000,0.19450916237132163,0.19003963157276416,0.19896815407563076,0.9921007899210079
+sim validity,net-base,0.2,outer: anomalies missed entirely,2000,0.005782062574779013,0.0040348517091057705,0.007700792571206479,1.0
+"real, LOO",net-topo,0.2,inner: spurious area,25,0.16180935311364888,0.09053210352339273,0.25501025140820954,0.8062193780621938
+"real, LOO",net-topo,0.2,inner: spurious components,25,0.0,0.0,0.0,1.0
+"real, LOO",net-topo,0.2,outer: missed fraction,25,0.02347826086956522,0.0,0.07043478260869566,1.0
+"real, LOO",net-topo,0.2,outer: anomalies missed entirely,25,0.0,0.0,0.0,1.0
+"real, sim-calibrated",net-topo,0.2,inner: spurious area,25,0.31554535619886404,0.20776997651265347,0.4384216645572313,0.0263973602639736
+"real, sim-calibrated",net-topo,0.2,inner: spurious components,25,0.09333333333333332,0.013333333333333332,0.19,1.0
+"real, sim-calibrated",net-topo,0.2,outer: missed fraction,25,0.38695951870565226,0.31281839086970786,0.4607512420686922,9.999000099990002e-05
+"real, sim-calibrated",net-topo,0.2,outer: anomalies missed entirely,25,0.02,0.0,0.05,1.0
+sim validity,net-topo,0.2,inner: spurious area,2000,0.1986424797451017,0.1910434848432612,0.20653588966001168,0.6324367563243676
+sim validity,net-topo,0.2,inner: spurious components,2000,0.0009895361990950216,0.00035032051282051223,0.0017568519042232252,1.0
+sim validity,net-topo,0.2,outer: missed fraction,2000,0.18759686631391054,0.18314611879441123,0.19205772049713876,1.0
+sim validity,net-topo,0.2,outer: anomalies missed entirely,2000,0.0049919783645031145,0.0033669474239090553,0.006744592271727168,1.0
+"real, LOO",net-base-smooth,0.2,inner: spurious area,25,0.16594076667372107,0.09977445812432753,0.25681833663515635,0.7912208779122087
+"real, LOO",net-base-smooth,0.2,inner: spurious components,25,0.0,0.0,0.0,1.0
+"real, LOO",net-base-smooth,0.2,outer: missed fraction,25,0.16663084020275531,0.09566692226013118,0.24714854484069954,0.7998200179982001
+"real, LOO",net-base-smooth,0.2,outer: anomalies missed entirely,25,0.05333333333333333,0.01,0.11,1.0
+"real, sim-calibrated",net-base-smooth,0.2,inner: spurious area,25,0.21482726225010032,0.1377885134227432,0.3094772291218347,0.3508649135086491
+"real, sim-calibrated",net-base-smooth,0.2,inner: spurious components,25,0.02,0.0,0.06,1.0
+"real, sim-calibrated",net-base-smooth,0.2,outer: missed fraction,25,0.3192024782222821,0.24232262893787887,0.40036753223913857,0.0031996800319968005
+"real, sim-calibrated",net-base-smooth,0.2,outer: anomalies missed entirely,25,0.06333333333333332,0.02,0.12333333333333332,1.0
+sim validity,net-base-smooth,0.2,inner: spurious area,2000,0.19589139779467968,0.18538323445229046,0.2065310007149129,0.777922207779222
+sim validity,net-base-smooth,0.2,inner: spurious components,2000,0.0005,0.0,0.0015,1.0
+sim validity,net-base-smooth,0.2,outer: missed fraction,2000,0.1959542638611398,0.19075689558568762,0.20119074369001613,0.9357064293570643
+sim validity,net-base-smooth,0.2,outer: anomalies missed entirely,2000,0.09478624319310355,0.0870462904442991,0.10258905845836977,1.0
+"real, LOO",net-topo-smooth,0.2,inner: spurious area,25,0.169006976165928,0.09979886340553752,0.2585708973072373,0.7558244175582441
+"real, LOO",net-topo-smooth,0.2,inner: spurious components,25,0.02,0.0,0.06,1.0
+"real, LOO",net-topo-smooth,0.2,outer: missed fraction,25,0.16857629456185716,0.10568342912626018,0.23729942981213542,0.819018098190181
+"real, LOO",net-topo-smooth,0.2,outer: anomalies missed entirely,25,0.02,0.0,0.05,1.0
+"real, sim-calibrated",net-topo-smooth,0.2,inner: spurious area,25,0.2261440737408399,0.13893586219322346,0.3263235712176956,0.28077192280771923
+"real, sim-calibrated",net-topo-smooth,0.2,inner: spurious components,25,0.02,0.0,0.06,1.0
+"real, sim-calibrated",net-topo-smooth,0.2,outer: missed fraction,25,0.31913294026945777,0.245301397690311,0.3974723570822438,0.0008999100089991
+"real, sim-calibrated",net-topo-smooth,0.2,outer: anomalies missed entirely,25,0.04333333333333333,0.01,0.08666666666666666,1.0
+sim validity,net-topo-smooth,0.2,inner: spurious area,2000,0.19602862192102435,0.1858343115805696,0.206581607659953,0.7736226377362264
+sim validity,net-topo-smooth,0.2,inner: spurious components,2000,0.00016666666666666644,0.0,0.0004999999999999994,1.0
+sim validity,net-topo-smooth,0.2,outer: missed fraction,2000,0.19629226985547577,0.19103507706433592,0.20145798838512013,0.9211078892110789
+sim validity,net-topo-smooth,0.2,outer: anomalies missed entirely,2000,0.09698130339923058,0.08933088220674668,0.10510977350471466,1.0
+"real, LOO",mix,0.2,inner: spurious area,25,0.16656035764321836,0.09818565688078422,0.255890142126152,0.781021897810219
+"real, LOO",mix,0.2,inner: spurious components,25,0.0,0.0,0.0,1.0
+"real, LOO",mix,0.2,outer: missed fraction,25,0.166950816501703,0.11458307340403748,0.2228923676224215,0.8853114688531147
+"real, LOO",mix,0.2,outer: anomalies missed entirely,25,0.01,0.0,0.03,1.0
+"real, sim-calibrated",mix,0.2,inner: spurious area,25,0.2585492907380637,0.1602644710900924,0.37258033888742487,0.1451854814518548
+"real, sim-calibrated",mix,0.2,inner: spurious components,25,0.052000000000000005,0.0,0.136,1.0
+"real, sim-calibrated",mix,0.2,outer: missed fraction,25,0.38706353216216965,0.3134377544077356,0.4598607304029328,9.999000099990002e-05
+"real, sim-calibrated",mix,0.2,outer: anomalies missed entirely,25,0.04666666666666666,0.0,0.11,1.0
+sim validity,mix,0.2,inner: spurious area,2000,0.19745983186464655,0.18828240220753795,0.20652869211947705,0.7074292570742926
+sim validity,mix,0.2,inner: spurious components,2000,0.010537262051445393,0.007035392852570959,0.01456409266130408,1.0
+sim validity,mix,0.2,outer: missed fraction,2000,0.19603452405093522,0.1904984220734076,0.20168261632419954,0.9193080691930807
+sim validity,mix,0.2,outer: anomalies missed entirely,2000,0.13021684250265644,0.12109204732372239,0.1396139248673761,1.0
