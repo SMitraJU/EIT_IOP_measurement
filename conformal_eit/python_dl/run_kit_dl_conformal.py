@@ -156,18 +156,40 @@ def main():
     Rh["net-topo-smooth"] = smooth_score(1 - d["real_prob"][:, 0].astype(float), grid)
     PRh = {s: Prepared(Rh[s], d["real_lab"] > 0, grid) for s in Rh}
     picks = [int(np.where(setups == u)[0][0]) for u in us[::2]][:6]
-    fig, ax = plt.subplots(2, len(picks), figsize=(2.2 * len(picks), 4.6))
+    # Rows: photograph of the setup (KIT4/KIT5 dataset, Hamilton et al., CC BY 4.0), ground truth (disk drawn
+    # from the photograph, as in the first paper), GREIT score and sets, smoothed network score and sets.
+    # All model-grid images are turned into the orientation of the photographs exactly as in make_fig_kit.py.
+    import json
+    from make_fig_kit import photo_crop, to_display                       # noqa: E402
+    info = json.load(open(os.path.join(out, "exp8_kit_info.json")))
+    flip = tuple(int(v) if v not in ("True", "False") else v == "True"
+                 for v in info["head"]["flip"].strip("()").replace(" ", "").split(","))
+    raw = os.path.join(a.root, "conformal_eit", "data", "kit_download")
+    disp = lambda im: to_display(im, "head", flip)
+    e = f["grid"].extent; ext = [e[2], e[3], e[0], e[1]]                  # true aspect of the head tank
+    from matplotlib.colors import ListedColormap
+    kw = dict(origin="lower", extent=ext)
+    fig, ax = plt.subplots(4, len(picks), figsize=(2.3 * len(picks), 7.0), squeeze=False)
     for c, j in enumerate(picks):
         cal = np.where(setups != setups[j])[0]
-        for r, s in enumerate(["GREIT", "net-topo-smooth"]):
-            P = PRh[s]; th = P.thresholds(cal, al)
-            ax[r, c].imshow(P.img[j], cmap="gray_r", origin="lower", vmin=0, vmax=1)
-            ax[r, c].contour(P.img[j] >= LGRID[th["outer_both"]], [0.5], colors="tab:blue", linewidths=1.2)
-            ax[r, c].contour(P.img[j] >= LGRID[th["inner_both"]], [0.5], colors="tab:orange", linewidths=1.2)
-            ax[r, c].contour(P.tim[j], [0.5], colors="k", linewidths=0.8, linestyles="--")
-            ax[r, c].set_xticks([]); ax[r, c].set_yticks([])
-            if c == 0: ax[r, c].set_ylabel(s, fontsize=8)
+        try:
+            ax[0, c].imshow(photo_crop(raw, "head", str(setups[j])))
+        except (FileNotFoundError, IndexError):
+            ax[0, c].text(0.5, 0.5, "photo missing", ha="center", va="center", fontsize=7)
         ax[0, c].set_title(str(setups[j]).split("_", 1)[1].replace("HeadPhantom_", ""), fontsize=7)
+        tim = np.full((grid.n, grid.n), np.nan); tim[grid.iy, grid.ix] = 0.0
+        tim[PRh["GREIT"].tim[j]] = 1.0                                     # target (more conductive): red
+        ax[1, c].imshow(disp(tim), cmap=ListedColormap(["#e3e3e3", "#c0392b"]), vmin=0, vmax=1, **kw)
+        for r, s in enumerate(["GREIT", "net-topo-smooth"], start=2):
+            P = PRh[s]; th = P.thresholds(cal, al)
+            ax[r, c].imshow(disp(P.img[j]), cmap="gray_r", vmin=0, vmax=1, **kw)
+            ax[r, c].contour(disp((P.img[j] >= LGRID[th["outer_both"]]).astype(float)), [0.5], colors="tab:blue", linewidths=1.2, **kw)
+            ax[r, c].contour(disp((P.img[j] >= LGRID[th["inner_both"]]).astype(float)), [0.5], colors="tab:orange", linewidths=1.2, **kw)
+            ax[r, c].contour(disp(P.tim[j].astype(float)), [0.5], colors="k", linewidths=0.8, linestyles="--", **kw)
+    for r, t in enumerate(["photograph", "ground truth", "GREIT", "net-topo-smooth"]):
+        ax[r, 0].set_ylabel(t, fontsize=8)
+    for x in ax.ravel():
+        x.set_xticks([]); x.set_yticks([])
     fig.suptitle("KIT5 head tank, leave one setup out, alpha = 0.10: inner set (orange), outer set (blue), truth (dashed)", fontsize=8)
     fig.tight_layout(); fig.savefig(os.path.join(out, "fig_dl_kit_examples.png"), dpi=200)
     print("\n> saved results/dl_kit_summary.csv, dl_kit_tests.csv, fig_dl_kit_examples.png")

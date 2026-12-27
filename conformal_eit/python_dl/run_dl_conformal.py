@@ -254,29 +254,61 @@ def main():
     print("\n=== real phantoms, LOO: network minus GREIT (per-phantom paired) ===")
     print(tdf.round(4).to_string(index=False))
 
-    # ---- figure: a few real phantoms ----
+    # ---- figure: the four real phantoms of figure 5 of the first paper ----
+    # Rows: photograph of the targets (if available), ground truth, GREIT score and its calibrated sets,
+    # smoothed network score and its sets. The photographs are not part of the KTC2023 dataset; they come
+    # from Rasanen et al. (2024), Applied Mathematics for Modern Challenges 2(2):93-118, and are read from
+    # <root>/paper/figures/ktc_photos/ktc_photo_<name>.png (or .jpg), as in python_metrics/make_fig_ktc.py.
+    # They are mirrored like the ground truth (registration of exp3_ktc_real.m), so they match the model frame.
+    from PIL import Image, ImageOps
+    import scipy.io as sio
     best = "net-topo-smooth" if "net-topo-smooth" in scores_real else [s for s in scores_real if s != "GREIT"][-1]
     al = 0.10
-    js = np.linspace(0, n_real - 1, 5).astype(int)
-    fig, ax = plt.subplots(3, len(js), figsize=(2.3 * len(js), 7.2))
+    names_r = [str(nm).replace(".mat", "") for nm in first["real_names"]]
+    show = [nm for nm in ["data1", "data17", "data24", "data9"] if nm in names_r]
+    js = [names_r.index(nm) for nm in show] if len(show) == 4 else list(np.linspace(0, n_real - 1, 4).astype(int))
+    pdir = os.path.join(a.root, "paper", "figures", "ktc_photos")
+    def find_photo(nm):
+        for ext in (".jpg", ".jpeg", ".png"):
+            q = os.path.join(pdir, f"ktc_photo_{nm}{ext}")
+            if os.path.exists(q):
+                return q
+        return None
+    photos = [find_photo(names_r[j]) for j in js]
+    with_photos = all(photos)
+    reg = os.path.join(p["results"], "exp3_ktc_registration.mat")
+    mirror = bool(sio.loadmat(reg)["best"].ravel()[2]) if os.path.exists(reg) else False
+    nrow = 4 if with_photos else 3
+    fig, ax = plt.subplots(nrow, len(js), figsize=(2.3 * len(js), 2.35 * nrow), squeeze=False)
     for c, j in enumerate(js):
+        r0 = 0
+        if with_photos:
+            ph = Image.open(photos[c]).convert("RGB")
+            if mirror:
+                ph = ImageOps.mirror(ph)
+            ax[0, c].imshow(np.asarray(ph), interpolation="lanczos")
+            r0 = 1
+        ax[0, c].set_title(names_r[j], fontsize=9)
+        lab = first["real_lab"][j]
+        im = np.full((grid.n, grid.n), np.nan); im[grid.iy, grid.ix] = np.where(lab == 1, -1, np.where(lab == 2, 1, 0))
+        from matplotlib.colors import ListedColormap
+        ax[r0, c].imshow(im, cmap=ListedColormap(["#2b6cb0", "#e3e3e3", "#c0392b"]), origin="lower", vmin=-1.5, vmax=1.5)
         cal = np.array([i for i in range(n_real) if i != j])
-        for r, (k, title) in enumerate([("GREIT", "GREIT score + sets"), (best, f"{best} + sets")]):
+        for r, k in enumerate(["GREIT", best], start=r0 + 1):
             P = PR[k]; th = P.thresholds(cal, al)
             ax[r, c].imshow(P.img[j], cmap="gray_r", origin="lower", vmin=0, vmax=1)
             ax[r, c].contour(P.img[j] >= LGRID[th["outer_both"]], [0.5], colors="tab:blue", linewidths=1.2)
             ax[r, c].contour(P.img[j] >= LGRID[th["inner_both"]], [0.5], colors="tab:orange", linewidths=1.2)
             ax[r, c].contour(P.tim[j], [0.5], colors="k", linewidths=0.8, linestyles="--")
-            if c == 0: ax[r, c].set_ylabel(title, fontsize=8)
-        lab = first["real_lab"][j]
-        im = np.zeros((grid.n, grid.n)); im[grid.iy, grid.ix] = np.where(lab == 1, -1, np.where(lab == 2, 1, 0))
-        ax[2, c].imshow(im, cmap="RdBu_r", origin="lower", vmin=-1, vmax=1)
-        ax[0, c].set_title(str(first["real_names"][j]).replace(".mat", ""), fontsize=8)
-        if c == 0: ax[2, c].set_ylabel("truth", fontsize=8)
-    for x in ax.ravel(): x.set_xticks([]); x.set_yticks([])
+    labels = (["photograph"] if with_photos else []) + ["ground truth", "GREIT score + sets", f"{best} + sets"]
+    for r, t in enumerate(labels):
+        ax[r, 0].set_ylabel(t, fontsize=8)
+    for x in ax.ravel():
+        x.set_xticks([]); x.set_yticks([])
     fig.suptitle(f"Real KTC2023, LOO calibration, alpha = {al}: inner set (orange), outer set (blue), truth (dashed)", fontsize=9)
     fig.tight_layout()
-    out = os.path.join(p["results"], "fig_dl_conformal_examples.png"); fig.savefig(out, dpi=140)
+    out = os.path.join(p["results"], "fig_dl_conformal_examples.png"); fig.savefig(out, dpi=200)
+    print(f"> figure {'with' if with_photos else 'without'} photograph row")
     print(f"\n> saved results/dl_conformal_summary.csv, dl_conformal_tests.csv, fig_dl_conformal_examples.png")
 
 
